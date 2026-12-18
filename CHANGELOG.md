@@ -15,12 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   readiness endpoint.
 - Temporary-database test setup.
 - Deployment, architecture, API, development, and data-disclaimer docs.
+- Non-affiliation and trademark statement in the README and
+  `docs/DATA_DISCLAIMER.md`, and a synthetic-data notice in the application UI.
+- Test that rejects real hospital names in the seed data.
 
 ### Changed
 
 - Public signup always creates a dispatcher account.
 - Demo seeding is development-only and uses configurable demo credentials.
 - Seed data uses synthetic hospital names.
+- Test fixtures use synthetic hospital names.
 - Authentication uses asynchronous bcrypt and a pinned JWT algorithm.
 - Activity log limits are bounded.
 

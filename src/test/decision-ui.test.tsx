@@ -25,7 +25,7 @@ const sampleDecision: RankingSnapshot = {
     {
       id: 2,
       kind: "hospital",
-      name: "Safdarjung Hospital",
+      name: "Eastbrook General Hospital",
       reason: "No ICU beds",
     },
     {
@@ -39,7 +39,7 @@ const sampleDecision: RankingSnapshot = {
   ranking: [
     {
       hospitalId: 4,
-      name: "Fortis Escorts",
+      name: "Riverside Heart Institute",
       totalScore: 82,
       distanceKm: 7.2,
       etaMinutes: 13,
@@ -73,7 +73,7 @@ const sampleDecision: RankingSnapshot = {
     {
       code: "dispatch_selected",
       title: "Dispatch selected",
-      detail: "Fortis Escorts was chosen with a score of 82.",
+      detail: "Riverside Heart Institute was chosen with a score of 82.",
       timestamp: "2026-04-03T10:00:04.000Z",
       status: "success",
     },
@@ -87,8 +87,8 @@ describe("DecisionReplayPanel", () => {
     expect(screen.getByText("System Flow / Decision Replay")).toBeInTheDocument();
     expect(screen.getByText("Selected Decision Factors")).toBeInTheDocument();
     expect(screen.getByText("Rejected Options")).toBeInTheDocument();
-    expect(screen.getByText(/Safdarjung Hospital/i)).toBeInTheDocument();
-    expect(screen.getByText(/Fortis Escorts was chosen with a score of 82/i)).toBeInTheDocument();
+    expect(screen.getByText(/Eastbrook General Hospital/i)).toBeInTheDocument();
+    expect(screen.getByText(/Riverside Heart Institute was chosen with a score of 82/i)).toBeInTheDocument();
   });
 
   it("renders the compact six-step system story", () => {

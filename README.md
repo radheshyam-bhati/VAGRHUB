@@ -4,6 +4,10 @@
 > emergency dispatch workflows. It is **not** a real emergency service, is
 > **not** medical advice, and must **not** be used with real patient data.
 > See [docs/DATA_DISCLAIMER.md](docs/DATA_DISCLAIMER.md).
+>
+> **Non-affiliation:** all hospital names, capacities, and ratings in this
+> project are synthetic. This project is not affiliated with, sponsored by, or
+> endorsed by any real hospital, health system, or government body.
 
 [![CI](https://github.com/radheshyam-bhati/VAGRHUB/actions/workflows/ci.yml/badge.svg)](https://github.com/radheshyam-bhati/VAGRHUB/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/radheshyam-bhati/VAGRHUB/actions/workflows/codeql.yml/badge.svg)](https://github.com/radheshyam-bhati/VAGRHUB/actions/workflows/codeql.yml)
@@ -181,4 +185,6 @@ MIT — see [LICENSE](LICENSE).
 
 Built with React, Vite, Express, SQLite, shadcn/ui, Leaflet, Recharts, and the
 open-source community. Hospital and patient data in the seed set are synthetic;
-any resemblance to real organizations is coincidental.
+any resemblance to real organizations is coincidental. See
+[docs/DATA_DISCLAIMER.md](docs/DATA_DISCLAIMER.md) for the non-affiliation
+statement.
