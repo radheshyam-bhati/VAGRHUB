@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import AppSidebar, { MobileHeader } from "@/components/AppSidebar";
+import DataDisclaimer from "@/components/DataDisclaimer";
 
 const SettingsPage = () => {
   const { profile } = useAuth();
@@ -103,6 +104,7 @@ const SettingsPage = () => {
               </Button>
             </div>
           </div>
+          <DataDisclaimer className="mx-auto mt-8 max-w-2xl border-t border-border pt-4" />
         </main>
       </div>
     </div>

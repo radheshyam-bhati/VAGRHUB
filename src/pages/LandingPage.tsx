@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
+import DataDisclaimer from "@/components/DataDisclaimer";
 
 const stats = [
   { label: "Seeded Hospitals", value: "6", icon: Building2, color: "text-info" },
@@ -287,6 +288,9 @@ const LandingPage = () => {
             Emergency Hospital Network — India
           </div>
           <div>Saving lives through technology</div>
+        </div>
+        <div className="container mt-4">
+          <DataDisclaimer className="text-center sm:text-left" />
         </div>
       </footer>
     </div>
