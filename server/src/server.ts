@@ -2,6 +2,7 @@ import { app } from "./app.js";
 import { getDb } from "./db/client.js";
 import { operationsService } from "./services/operations.service.js";
 import { env } from "./config/env.js";
+import { logger } from "./utils/logger.js";
 
 getDb();
 
@@ -13,7 +14,7 @@ if (env.NODE_ENV !== "production" && env.SEED_DEMO_DATA === "true") {
 operationsService.startLifecycleLoop();
 
 const server = app.listen(env.API_PORT, () => {
-  console.log(`Rapid Rescue Grid API running on http://localhost:${env.API_PORT}`);
+  logger.info(`Rapid Rescue Grid API running on http://localhost:${env.API_PORT}`);
 });
 
 let shuttingDown = false;
@@ -24,7 +25,7 @@ const shutdown = (signal: string) => {
   }
 
   shuttingDown = true;
-  console.log(`Received ${signal}; shutting down`);
+  logger.info(`Received ${signal}; shutting down`);
 
   operationsService.stopLifecycleLoop();
 
