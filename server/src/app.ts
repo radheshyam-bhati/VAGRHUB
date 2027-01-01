@@ -16,6 +16,7 @@ import { authenticate } from "./middleware/auth.middleware.js";
 import { requestIdMiddleware } from "./middleware/requestId.js";
 import { env } from "./config/env.js";
 import { getDb } from "./db/client.js";
+import { metricsService } from "./services/metrics.service.js";
 import { logger } from "./utils/logger.js";
 import type { ServerResponse } from "node:http";
 
@@ -88,6 +89,11 @@ app.get("/api/ready", (_request, response) => {
   } catch {
     response.status(503).json({ status: "not-ready" });
   }
+});
+
+app.get("/metrics", (_request, response) => {
+  response.setHeader("Content-Type", "text/plain; version=0.0.4; charset=utf-8");
+  response.send(metricsService.getPrometheusMetrics());
 });
 
 app.use(

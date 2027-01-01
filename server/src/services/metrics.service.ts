@@ -23,6 +23,27 @@ const average = (values: number[]) => {
 };
 
 export const metricsService = {
+  getPrometheusMetrics() {
+    const emergencies = emergencyModel.list();
+    const ambulances = ambulanceModel.list();
+    const activeEmergencies = emergencies.filter(
+      (emergency) => !["completed", "cancelled"].includes(emergency.status),
+    ).length;
+    const availableAmbulances = ambulances.filter(
+      (ambulance) => ambulance.status === "available",
+    ).length;
+
+    return [
+      "# HELP active_emergencies Number of active emergencies",
+      "# TYPE active_emergencies gauge",
+      `active_emergencies ${activeEmergencies}`,
+      "# HELP available_ambulances Number of available ambulances",
+      "# TYPE available_ambulances gauge",
+      `available_ambulances ${availableAmbulances}`,
+      "",
+    ].join("\n");
+  },
+
   getDashboardMetrics() {
     const hospitals = hospitalModel.list();
     const ambulances = ambulanceModel.list();
